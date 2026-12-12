@@ -1,0 +1,39 @@
+-- Student Database Management System
+
+-- Create Table (T-SQL syntax)
+IF OBJECT_ID('Students', 'U') IS NULL
+BEGIN
+    CREATE TABLE Students (
+        student_id INT IDENTITY(1,1) PRIMARY KEY,
+        name VARCHAR(50) NOT NULL,
+        age INT,
+        gender VARCHAR(10),
+        department VARCHAR(30),
+        email VARCHAR(100),
+        marks INT
+    );
+END;
+
+-- Insert Records
+INSERT INTO Students (name, age, gender, department, email, marks)
+VALUES
+    ('Arun', 21, 'Male', 'ECE', 'arun@gmail.com', 85),
+    ('Priya', 20, 'Female', 'CSE', 'priya@gmail.com', 90),
+    ('Kavin', 22, 'Male', 'IT', 'kavin@gmail.com', 78),
+    ('Divya', 21, 'Female', 'EEE', 'divya@gmail.com', 88),
+    ('Rahul', 20, 'Male', 'ECE', 'rahul@gmail.com', 75);
+
+-- Display All Students
+SELECT * FROM Students;
+
+-- Students with Marks Above 80
+SELECT * FROM Students WHERE marks > 80;
+
+-- Sort by Marks
+SELECT * FROM Students ORDER BY marks DESC;
+
+-- Delete Student
+DELETE FROM Students WHERE student_id = 5;
+
+-- Verify Deletion
+SELECT * FROM Students;
